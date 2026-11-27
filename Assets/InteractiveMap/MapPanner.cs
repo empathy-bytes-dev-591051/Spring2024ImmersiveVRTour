@@ -55,13 +55,11 @@ public class MapPanner : MonoBehaviour
 
         for (float t = 0; t < 1; t += Time.unscaledDeltaTime / 0.45f)
         {
-            float e = 1 - Mathf.Pow(1 - t, 3); // ease-out cubic
+            float e = 1 - Mathf.Pow(1 - t, 3);
             content.anchoredPosition = Vector2.Lerp(from, to, e);
-            // treeLoader.ShowTrees();
             yield return null;
         }
         content.anchoredPosition = to;
-        // treeLoader.ShowTrees();
         onDone?.Invoke();
     }
 
@@ -77,7 +75,6 @@ public class MapPanner : MonoBehaviour
         cam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
 
         content.anchoredPosition = new Vector2(-content.rect.width / 2, content.rect.height / 2);
-        // treeLoader.SetZoom(Zoom);
     }
 
     private void Update()
@@ -94,7 +91,6 @@ public class MapPanner : MonoBehaviour
 
         var pos = content.anchoredPosition + speed * Time.deltaTime * direction;
         content.anchoredPosition = ClampPosition(pos);
-        // treeLoader.ShowTrees();
     }
 
     private Vector2 ClampPosition(Vector2 pos)
@@ -131,7 +127,6 @@ public class MapPanner : MonoBehaviour
         );
 
         infoCard.Hide();
-        // treeLoader.SetZoom(target);
         ZoomChanged?.Invoke(target);
     }
 

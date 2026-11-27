@@ -1,8 +1,6 @@
 {
   "way/886044298": {
     "name": "Emory University Hospital Midtown",
-    "description": "Emory University Hospital Midtown (originally Crawford W. Long Memorial Hospital, sometimes Crawford Long Hospital or simply Crawford Long, and formerly Emory Crawford Long Hospital) is a 511-bed acute care teaching hospital located in the SoNo district of Atlanta, Georgia, United States, and affiliated with Emory Healthcare. The hospital's CEO is Dan Owens. Emory University Hospital Midtown is staffed by more than 1,000 private-practice and Emory Clinic physicians, spanning 28 specialties including cardiology, cardiothoracic surgery, oncology, neurosciences, general and vascular surgery, internal medicine, urology, obstetrics and gynecology.",
-    "tagline": "Hospital in Atlanta, Georgia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Emory_University_Hospital_Midtown",
     "images": [
       {
@@ -25,8 +23,6 @@
   },
   "way/42706834": {
     "name": "Scheller College of Business",
-    "description": "The Scheller College of Business is the business school at the Georgia Institute of Technology, a public research university in Atlanta, Georgia. It was established in 1912.",
-    "tagline": "Business school at the Georgia Institute of Technology",
     "wikiUrl": "https://en.wikipedia.org/wiki/Scheller_College_of_Business",
     "images": [
       {
@@ -57,8 +53,6 @@
   },
   "way/28979077": {
     "name": "Federal Reserve Bank of Atlanta",
-    "description": "The Federal Reserve Bank of Atlanta (informally the Atlanta Fed and the Bank) is one of the twelve Federal Reserve Banks of the United States. It is responsible for the Sixth District of the Federal Reserve System, which encompasses Alabama, Florida, and Georgia, the eastern two-thirds of Tennessee, the southern portion of Louisiana, and southern Mississippi. Along with its Midtown Atlanta headquarters, the bank operates five branches in Birmingham, Jacksonville, Miami, Nashville, and New Orleans. These branches provide cash to banks, savings and loans, and other depository institutions; transfer money electronically; and clear millions of checks.",
-    "tagline": "Member Bank of Federal Reserve",
     "wikiUrl": "https://en.wikipedia.org/wiki/Federal_Reserve_Bank_of_Atlanta",
     "images": [
       {
@@ -89,8 +83,6 @@
   },
   "way/270006240": {
     "name": "Antioch Baptist Church North",
-    "description": "Antioch Baptist Church North is a Baptist megachurch in Atlanta, Georgia.",
-    "tagline": "Church in Georgia, United States",
     "wikiUrl": "https://en.wikipedia.org/wiki/Antioch_Baptist_Church_North",
     "images": [
       {
@@ -105,8 +97,6 @@
   },
   "way/42792936": {
     "name": "Crum and Forster Building",
-    "description": "The Crum & Forster Building is a 1928 three-story building with a Renaissance façade with columns and arches located at 771 Spring Street at Tech Square in Midtown Atlanta.",
-    "tagline": "Building in Atlanta, Georgia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Crum_&_Forster_Building",
     "images": [
       {
@@ -129,8 +119,6 @@
   },
   "way/42796835": {
     "name": "Bernie Marcus Nanotechnology Building",
-    "description": "The Marcus Nanotechnology Building (MNB) is a Georgia Institute of Technology facility. The building was constructed on the site of the Electronics Research Building, the former home of GTRI's Information and Communications Laboratory. It was opened on April 24, 2009, as the Marcus Nanotechnology Research Center, a name it held until October 2013.",
-    "tagline": "Research building at Georgia Tech",
     "wikiUrl": "https://en.wikipedia.org/wiki/Marcus_Nanotechnology_Building",
     "images": [
       {
@@ -153,8 +141,6 @@
   },
   "relation/3178622": {
     "name": "G. Wayne Clough Undergraduate Learning Commons",
-    "description": "The G. Wayne Clough Undergraduate Learning Commons (Clough Commons), commonly referred to by its acronym CULC, is an academic building on the main campus of the Georgia Institute of Technology. The five-story, 220,000 sq ft (20,000 m2) building houses classrooms, science laboratories, academic services, and common areas and is managed by and connected to the Georgia Tech Library. Named in honor of President Emeritus G. Wayne Clough, the Clough Commons cost $85 million and opened in the fall of 2011.\nThe building serves as an interdisciplinary facility to encourage collaboration and technologically enhanced teaching and learning.",
-    "tagline": "University building in Georgia, United States",
     "wikiUrl": "https://en.wikipedia.org/wiki/Clough_Undergraduate_Learning_Commons",
     "images": [
       {
@@ -185,8 +171,6 @@
   },
   "way/265351310": {
     "name": "All Saints Episcopal Church",
-    "description": "All Saints' Episcopal Church is an Episcopal church in Atlanta, Georgia. The church was founded in 1903, with the current building constructed in 1906.\nIn 2017, the church reported 2,808 members; in 2023, it reported 2,573 members. No membership statistics were reported in 2024 national parochial reports.",
-    "tagline": "Church in Atlanta, Georgia",
     "wikiUrl": "https://en.wikipedia.org/wiki/All_Saints'_Episcopal_Church_(Atlanta)",
     "images": [
       {
@@ -209,8 +193,6 @@
   },
   "way/42706123": {
     "name": "Christopher W. Klaus Advanced Computing Building",
-    "description": "The Christopher W. Klaus Advanced Computing Building is a three-story academic building at the Georgia Institute of Technology that houses a portion of its College of Computing, College of Engineering, and related programs.",
-    "tagline": "Academic in Atlanta, Georgia",
     "wikiUrl": "https://en.wikipedia.org/wiki/Klaus_Advanced_Computing_Building",
     "images": [
       {
@@ -241,8 +223,6 @@
   },
   "way/39449840": {
     "name": "Bank of America Plaza",
-    "description": "Bank of America Plaza (colloquially called the pencil building) is a supertall skyscraper between Midtown Atlanta and Downtown Atlanta, Georgia, United States. At 1,023 ft (312 m), as of August 2025, the tower is the 25th tallest building in the U.S. The Bank of America Plaza overtook the 820-foot (250 m), 50-story One Atlantic Center in height, which held the record as Georgia's tallest building, and was the tallest building in any U.S. state capital until August 2025, when the Waterline tower in Austin, Texas, was topped-out. It has 55 stories of office space and was completed in 1992, when it was called NationsBank Plaza.",
-    "tagline": "Skyscraper in Georgia, US",
     "wikiUrl": "https://en.wikipedia.org/wiki/Bank_of_America_Plaza_(Atlanta)",
     "images": [
       {
@@ -273,8 +253,6 @@
   },
   "way/42706747": {
     "name": "Marion L. Brittain Dining Hall",
-    "description": "Brittain Dining Hall is a dining hall on the East Campus of the Georgia Institute of Technology in Atlanta, Georgia. Opened in 1928, it is named after former institute president Marion L. Brittain, and it serves as the primary dining location for all Freshman Experience and Area II housing residents. It is located on Techwood Drive across from Bobby Dodd Stadium. In 2024, it was closed for renovation and reopened in 2026.",
-    "tagline": "Georgia Institute of Technology dining hall",
     "wikiUrl": "https://en.wikipedia.org/wiki/Brittain_Dining_Hall",
     "images": [
       {
@@ -305,8 +283,6 @@
   },
   "way/1283686805": {
     "name": "Tower Square Plaza",
-    "description": "Tower Square (formerly known as BellSouth Center, Southern Bell Center, and AT&T Midtown Center I) is a 206.4 m (677 ft), 47-story skyscraper located in Midtown Atlanta Georgia. Completed in 1982, it served as the regional headquarters of BellSouth Telecommunications, which does business as AT&T Southeast, and was acquired as part of AT&T's acquisition of BellSouth. BellSouth Corporate headquarters was located in the Campanile building, also in Midtown. By 2020, AT&T had vacated its offices.",
-    "tagline": "Building in Atlanta, GA",
     "wikiUrl": "https://en.wikipedia.org/wiki/Tower_Square_(Atlanta)",
     "images": [
       {
@@ -329,8 +305,6 @@
   },
   "way/179224195": {
     "name": "Campus Recreation Center",
-    "description": "The Georgia Tech Campus Recreation Center (abbreviated CRC, formerly known as the Georgia Tech Aquatic Center and the Georgia Tech Student Athletic Center) is part of the Georgia Tech campus.",
-    "tagline": "Athletic arena for university in Georgia, US",
     "wikiUrl": "https://en.wikipedia.org/wiki/Georgia_Tech_Campus_Recreation_Center",
     "images": [
       {
@@ -361,8 +335,6 @@
   },
   "way/560915363": {
     "name": "Rodger A. and Helen B. Krone Engineered Biosystems Building",
-    "description": "The Roger A. and Helen B. Krone Engineered Biosystems Building (EBB) is an interdisciplinary facility on the North side of the campus of Georgia Tech in Atlanta, Georgia. EBB is a hub for collaboration between researchers in the fields of Chemical Biology, Cell Therapies and Systems Biology, and it houses labs and offices for nearly 40 researchers. A notable occupant of the building is the Children's Pediatric Technology Center.\nA primary design requirement of the 218,880 square feet (20,335 m2) building was to foster interaction between two colleges of Georgia Tech: the College of Engineering and the College of Science.",
-    "tagline": "",
     "wikiUrl": "https://en.wikipedia.org/wiki/Krone_Engineered_Biosystems_Building",
     "images": [
       {
@@ -377,15 +349,11 @@
   },
   "way/43335096": {
     "name": "NARA Food Processing Technology Research",
-    "description": "The Food Processing Technology Building is a Georgia Institute of Technology and Georgia Tech Research Institute facility. It houses the Food Processing Technology Division of GTRI, which includes the Agricultural Technology Research Program (ATRP) and Georgia’s Traditional Industries Program for Food Processing. It opened on March 1, 2005, and was dedicated on May 19, 2005.",
-    "tagline": "Georgia Tech campus structure",
     "wikiUrl": "https://en.wikipedia.org/wiki/Food_Processing_Technology_Building",
     "images": []
   },
   "way/208355446": {
     "name": "Fox Theatre",
-    "description": "The Fox Theatre (often marketed as the Fabulous Fox), is a performing arts venue and a former movie palace, located at 660 Peachtree Street NE in Midtown Atlanta, Georgia, and is the centerpiece of the Fox Theatre Historic District.\nThe theater was originally planned as part of a large Shrine Temple as evidenced by its Moorish design. The 4,665-seat auditorium was ultimately developed as a lavish movie theater in the Fox Theatres chain and opened in 1929. It hosts a variety of cultural and artistic events including the Atlanta Ballet, a summer film series, and performances by national touring companies of Broadway shows.",
-    "tagline": "Performing arts theater and former movie theater in Atlanta, Georgia, United States",
     "wikiUrl": "https://en.wikipedia.org/wiki/Fox_Theatre_(Atlanta)",
     "images": [
       {
@@ -416,8 +384,6 @@
   },
   "way/234941897": {
     "name": "North Avenue Bus Platform",
-    "description": "North Avenue is an underground subway station in southern Midtown Atlanta, GA, serving the Red and Gold lines of the Metropolitan Atlanta Rapid Transit Authority (MARTA) rail system. The station is named after the nearby North Avenue. The walls are made of white tile and painted with a mural of green hills, a blue sky, and clouds. The murals were designed by Gordon Anderson while he was a Professor of Art at Georgia State University.",
-    "tagline": "MARTA rail station",
     "wikiUrl": "https://en.wikipedia.org/wiki/North_Avenue_station_(MARTA)",
     "images": [
       {
@@ -440,8 +406,6 @@
   },
   "way/230593407": {
     "name": "Midtown Transit Station",
-    "description": "Midtown is an underground subway station in Atlanta, Georgia, serving the Red and Gold lines of the Metropolitan Atlanta Rapid Transit Authority (MARTA) rail system. Located in Midtown Atlanta, 5,644 daily fares were collected at the gates as of 2013.\nIt provides access to the Midtown business and financial district, The Federal Reserve Bank of Atlanta, Margaret Mitchell House, Georgia Tech, and Piedmont Park. It provides connecting bus service to Cumberland Mall, Georgia Tech, Emory University, Emory Decatur Hospital, Grady Memorial Hospital, The District at Howell Mill, Atlanta Medical Center, Ansley Mall, Lindbergh Center, Atlanta Botanical Garden, and Turner Broadcasting headquarters.",
-    "tagline": "MARTA rail station",
     "wikiUrl": "https://en.wikipedia.org/wiki/Midtown_station_(MARTA)",
     "images": [
       {
@@ -472,8 +436,6 @@
   },
   "way/42706659": {
     "name": "Peters Parking Deck",
-    "description": "Peters Park was a planned but never realized neighborhood in Atlanta, Georgia, located on the site of today's Georgia Tech campus. Had the neighborhood actually been established in 1884-5, Peters Park would have been Atlanta's first garden suburb, preceding Inman Park, the first to feature winding roads, a lake and a planted boulevard.",
-    "tagline": "",
     "wikiUrl": "https://en.wikipedia.org/wiki/Peters_Park_(Atlanta)",
     "images": [
       {
@@ -496,8 +458,6 @@
   },
   "relation/302115": {
     "name": "William Vernon Skiles Building",
-    "description": "William Vernon Skiles (April 23, 1879 in Troy Grove, Illinois - September 10, 1947 in Atlanta, Georgia) was a professor of mathematics and dean at the Georgia Institute of Technology. He helped create what is now the Georgia Tech Research Institute.",
-    "tagline": "American mathematician",
     "wikiUrl": "https://en.wikipedia.org/wiki/William_Vernon_Skiles",
     "images": [
       {
@@ -528,8 +488,6 @@
   },
   "relation/3178620": {
     "name": "Dorothy Murray Crosland Tower",
-    "description": "Dorothy Murray Crosland (September 13, 1903 - March 24, 1983) was the long-time head librarian of the Georgia Tech Library at the Georgia Institute of Technology. Initially appointed as Assistant Librarian in 1925, she was promoted to Librarian in 1927 and Director of Libraries in 1953, a title she would hold until her retirement in 1971.",
-    "tagline": "American librarian (1903–1983)",
     "wikiUrl": "https://en.wikipedia.org/wiki/Dorothy_M._Crosland",
     "images": [
       {
@@ -552,8 +510,6 @@
   },
   "way/42706702": {
     "name": "Aaron S. French Building",
-    "description": "Aaron Samuel French (March 23, 1823 – March 24, 1902) was an American industrialist and philanthropist. French left school at an early age, and the first decades of his life were characterized by working a variety of jobs and recovering from prolonged illness. After co-founding a successful vehicular spring company, French gained prominence as a businessman and philanthropist in Pittsburgh during the second half of the 19th century.",
-    "tagline": "American businessman (1823–1902)",
     "wikiUrl": "https://en.wikipedia.org/wiki/Aaron_S._French",
     "images": [
       {
@@ -584,15 +540,11 @@
   },
   "way/42825580": {
     "name": "Caldwell Residence Hall",
-    "description": "Caldwell Hall may refer to:",
-    "tagline": "Topics referred to by the same term",
     "wikiUrl": "https://en.wikipedia.org/wiki/Caldwell_Hall",
     "images": []
   },
   "way/42830677": {
     "name": "D. M. Smith Building",
-    "description": "David Melville \"Doc\" Smith (July 27, 1884 – November 26, 1962) was an American professor and mathematician at the Georgia Institute of Technology (Georgia Tech). During his more than forty years at the school, he was particularly known for his teaching style and personality. Georgia Tech's D. M. Smith Building, which has housed numerous academic departments, is named in his honor.",
-    "tagline": "American mathematician",
     "wikiUrl": "https://en.wikipedia.org/wiki/D._M._Smith",
     "images": [
       {
@@ -615,8 +567,6 @@
   },
   "way/42831047": {
     "name": "John Saylor Coon Building",
-    "description": "John Saylor Coon (November 22, 1854 – May 16, 1938) was the first Mechanical Engineering and Drawing Professor at Georgia Tech, and he was also the first chair of Georgia Tech's Mechanical Engineering Department. Coon made significant contributions to the school during his 35-year career at Georgia Tech.",
-    "tagline": "",
     "wikiUrl": "https://en.wikipedia.org/wiki/John_Saylor_Coon",
     "images": [
       {
@@ -647,8 +597,6 @@
   },
   "way/42831079": {
     "name": "Montgomery Knight Building",
-    "description": "Montgomery Knight (February 22, 1901 – July 25, 1943) was an aeronautical engineer who specialized in rotary-wing aircraft. He was the first director of the Guggenheim School of Aeronautics at the Georgia Institute of Technology and a founder of and long-time researcher at the Georgia Tech Research Institute.",
-    "tagline": "",
     "wikiUrl": "https://en.wikipedia.org/wiki/Montgomery_Knight",
     "images": [
       {
@@ -671,15 +619,11 @@
   },
   "way/42831083": {
     "name": "Daniel Guggenheim School of Aerospace Engineering",
-    "description": "The Daniel Guggenheim School of Aerospace Engineering at the Georgia Institute of Technology, is an academic institution specializing in aerospace engineering education, research, and innovation. Located in Atlanta, Georgia, the school offers degree programs in Aerospace engineering that are accredited by ABET. It is a department under the Georgia Institute of Technology College of Engineering.",
-    "tagline": "",
     "wikiUrl": "https://en.wikipedia.org/wiki/Georgia_Institute_of_Technology_-_Daniel_Guggenheim_School_of_Aerospace_Engineering",
     "images": []
   },
   "way/43331393": {
     "name": "Georgia Tech Research Institute North Building",
-    "description": "The Georgia Tech Research Institute (GTRI) is the nonprofit applied research arm of the Georgia Institute of Technology in Atlanta, Georgia, United States. GTRI employs around 3,000 people, and was involved in nearly $1 billion in research in fiscal year 2025 for clients in industry and government.\nInitially known as the Engineering Experiment Station, (EES) the organization was proposed in 1929 by W. Harry Vaughan as an analog to the agricultural experiment stations; the Georgia General Assembly passed a law that year creating the organization on paper but did not allocate funds to start it. To boost the state's struggling economy in the midst of the Great Depression, funds were found, and the station was finally established with US$5,000 (equivalent to $100,000 in 2025) in April 1934.",
-    "tagline": "Nonprofit applied research arm",
     "wikiUrl": "https://en.wikipedia.org/wiki/Georgia_Tech_Research_Institute",
     "images": [
       {
@@ -710,8 +654,6 @@
   },
   "way/43331406": {
     "name": "Georgia Tech Research Institute South Building",
-    "description": "The Georgia Tech Research Institute (GTRI) is the nonprofit applied research arm of the Georgia Institute of Technology in Atlanta, Georgia, United States. GTRI employs around 3,000 people, and was involved in nearly $1 billion in research in fiscal year 2025 for clients in industry and government.\nInitially known as the Engineering Experiment Station, (EES) the organization was proposed in 1929 by W. Harry Vaughan as an analog to the agricultural experiment stations; the Georgia General Assembly passed a law that year creating the organization on paper but did not allocate funds to start it. To boost the state's struggling economy in the midst of the Great Depression, funds were found, and the station was finally established with US$5,000 (equivalent to $100,000 in 2025) in April 1934.",
-    "tagline": "Nonprofit applied research arm",
     "wikiUrl": "https://en.wikipedia.org/wiki/Georgia_Tech_Research_Institute",
     "images": [
       {
@@ -742,8 +684,6 @@
   },
   "way/43335086": {
     "name": "Ivan Allen College of Liberal Arts",
-    "description": "The Ivan Allen College of Liberal Arts is a college of the Georgia Institute of Technology, a public research university in Atlanta, Georgia. It is one of the six academic units at the university and named for former two-term Atlanta mayor Ivan Allen Jr., a Georgia Tech alumnus (Commerce, 1933) and advocate for the advancement of civil rights in America.",
-    "tagline": "Academic department of Georgia Tech, Atlanta, US",
     "wikiUrl": "https://en.wikipedia.org/wiki/Ivan_Allen_College_of_Liberal_Arts",
     "images": [
       {
@@ -758,8 +698,6 @@
   },
   "way/164876035": {
     "name": "Southern Company Gas",
-    "description": "Southern Company is an American gas and electric utility holding company based in the Southern United States. It is headquartered in Atlanta, Georgia, with executive offices located in Birmingham, Alabama. As of 2021 it is the second largest utility company in the U.S. in terms of customer base. Through its subsidiaries it serves 9 million gas and electric utility customers in 6 states.",
-    "tagline": "U.S. electricity corporation",
     "wikiUrl": "https://en.wikipedia.org/wiki/Southern_Company",
     "images": [
       {
@@ -774,8 +712,6 @@
   },
   "way/269885893": {
     "name": "Wells Fargo",
-    "description": "Wells Fargo & Company is an American multinational financial services company. The company operates in 35 countries and serves more than 70 million customers worldwide. It is a systemically important financial institution according to the Financial Stability Board, and is considered one of the Big Four banks in the United States, alongside JPMorgan Chase, Bank of America, and Citigroup.\nThe company's primary subsidiary is Wells Fargo Bank, N.A., a national bank that designates its Sioux Falls, South Dakota, site as its main office (and therefore is treated by most U.S. federal courts as a citizen of South Dakota).",
-    "tagline": "American multinational banking and financial services company",
     "wikiUrl": "https://en.wikipedia.org/wiki/Wells_Fargo",
     "images": [
       {
@@ -806,8 +742,6 @@
   },
   "way/269999264": {
     "name": "Bank of America Plaza ATM",
-    "description": "The Bank of America Corporation (Bank of America; often abbreviated BAC, BofA, or, less commonly, BOA) is an American multinational bank and financial services holding company headquartered at the Bank of America Corporate Center in Charlotte, North Carolina, with investment banking and auxiliary headquarters in Manhattan. The bank was formed by the merger of NationsBank and the legacy corporation of Bank of America in 1998. It is the second-largest banking institution in the United States by consolidated assets, after JPMorgan Chase. It is also the second-largest bank in the world by market capitalization, after JPMorgan Chase.",
-    "tagline": "American multinational banking and financial services corporation",
     "wikiUrl": "https://en.wikipedia.org/wiki/Bank_of_America",
     "images": [
       {
@@ -838,8 +772,6 @@
   },
   "way/1021839183": {
     "name": "BP",
-    "description": "BP p.l.c. is a British multinational oil and gas company headquartered in London, England. It is one of the oil and gas \"supermajors\" and one of the world's largest companies measured by revenues and profits. It is a vertically integrated company operating in all areas of the oil and gas industry, including exploration and extraction, refining, distribution and marketing, power generation, and trading.",
-    "tagline": "British multinational oil and gas company",
     "wikiUrl": "https://en.wikipedia.org/wiki/BP",
     "images": [
       {
@@ -870,8 +802,6 @@
   },
   "way/1283686807": {
     "name": "Bank of America Plaza",
-    "description": "Bank of America Plaza (colloquially called the pencil building) is a supertall skyscraper between Midtown Atlanta and Downtown Atlanta, Georgia, United States. At 1,023 ft (312 m), as of August 2025, the tower is the 25th tallest building in the U.S. The Bank of America Plaza overtook the 820-foot (250 m), 50-story One Atlantic Center in height, which held the record as Georgia's tallest building, and was the tallest building in any U.S. state capital until August 2025, when the Waterline tower in Austin, Texas, was topped-out. It has 55 stories of office space and was completed in 1992, when it was called NationsBank Plaza.",
-    "tagline": "Skyscraper in Georgia, US",
     "wikiUrl": "https://en.wikipedia.org/wiki/Bank_of_America_Plaza_(Atlanta)",
     "images": [
       {
@@ -902,8 +832,6 @@
   },
   "way/1292463852": {
     "name": "Hub Atlanta",
-    "description": "Atlanta is the capital and most populous city of the U.S. state of Georgia. It is the county seat of Fulton County and extends into neighboring DeKalb County. With a population of 498,715 at the 2020 census and an estimated 529,110 in 2025, Atlanta is the eighth-most populous city in the Southeast and the 36th-most populous city in the United States. Atlanta is classified as a Beta+ global city.",
-    "tagline": "Capital and most populous city of Georgia, U.S.",
     "wikiUrl": "https://en.wikipedia.org/wiki/Atlanta",
     "images": [
       {

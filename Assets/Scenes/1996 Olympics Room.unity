@@ -8186,6 +8186,7 @@ GameObject:
   - component: {fileID: 1339486050}
   - component: {fileID: 1339486049}
   - component: {fileID: 1339486051}
+  - component: {fileID: 1339486052}
   m_Layer: 5
   m_Name: MapParent
   m_TagString: Untagged
@@ -8267,6 +8268,19 @@ MonoBehaviour:
   locationPrefab: {fileID: 2921534181834674269, guid: 7d27e576381560f46805a1702750b4b9, type: 3}
   infoCard: {fileID: 939442805}
   panner: {fileID: 1339486049}
+--- !u!114 &1339486052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1339486047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0d4c5c991e4f8043b616c4e71b72b38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buildingsInfo: {fileID: 4900000, guid: b730993f0a6b21249866ccfc31702d44, type: 3}
 --- !u!1 &1357518022
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using Newtonsoft.Json;
 using UnityEngine;
 
@@ -25,25 +24,24 @@ public class BuildingInfo
     public List<ImageInfo> images = new();
 }
 
-public static class BuildingDatabase
+public class BuildingDatabase : MonoBehaviour
 {
+    [SerializeField]
+    private TextAsset buildingsInfo;
+
+    private static BuildingDatabase instance;
+
+    private void Awake() => instance = this;
+
     private static Dictionary<string, BuildingInfo> map;
 
     public static bool TryGet(string osmId, out BuildingInfo info)
     {
-        if (map == null)
-        {
-            var asset = Resources.Load<TextAsset>("BuildingInfo/buildings_info");
-            map =
-                asset != null
-                    ? JsonConvert.DeserializeObject<Dictionary<string, BuildingInfo>>(asset.text)
-                    : new();
-        }
+        map ??= JsonConvert.DeserializeObject<Dictionary<string, BuildingInfo>>(
+            instance.buildingsInfo.text
+        );
+
         info = null;
         return !string.IsNullOrEmpty(osmId) && map.TryGetValue(osmId, out info);
     }
-
-    // Resources.Load paths have no extension
-    public static Sprite LoadSprite(ImageInfo im) =>
-        Resources.Load<Sprite>("BuildingInfo/Images/" + Path.GetFileNameWithoutExtension(im.file));
 }

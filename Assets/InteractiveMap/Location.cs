@@ -23,9 +23,6 @@ public class Location
     private Vector2[] points = new Vector2[0];
     private string buildingName;
 
-    [SerializeField]
-    private Color landmarkColor = new(1f, 0.8f, 0.2f);
-
     private BuildingLoader.Properties props;
     private InfoCard infoCard;
 
@@ -43,10 +40,6 @@ public class Location
         infoCard = card;
         buildingName = props.name;
         this.panner = panner;
-
-        // Buildings with Wikipedia data get a different outline color
-        // if (BuildingDatabase.TryGet(props.id, out _))
-        //     normalColor = landmarkColor;
 
         var list = new List<Vector2>(mapPoints.Length);
         foreach (var p in mapPoints)
@@ -101,7 +94,6 @@ public class Location
             var miter = n0 + n1;
             miter = miter.sqrMagnitude < 1e-6f ? n1 : miter.normalized;
 
-            // Clamp so very sharp corners don't spike
             float scale = half / Mathf.Max(Vector2.Dot(miter, n1), 0.25f);
 
             AddVert(vh, cur + miter * scale);
@@ -177,6 +169,7 @@ public class Location
             Title = string.IsNullOrEmpty(props.name) ? "Unnamed building" : props.name,
         };
         bool has = BuildingDatabase.TryGet(props.id, out var info);
+        has = false;
 
         d.Subtitle = has && !string.IsNullOrEmpty(info.tagline) ? info.tagline : props.gtType;
         if (has)

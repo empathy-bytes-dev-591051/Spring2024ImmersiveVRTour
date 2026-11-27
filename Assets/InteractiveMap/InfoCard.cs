@@ -86,8 +86,13 @@ public class InfoCard : MonoBehaviour
             string.Join("\n", d.Stats.Select(s => $"<color=#999999>{s.label}</color>  {s.value}"))
         );
 
-        images = (d.Images ?? new()).Where(i => BuildingDatabase.LoadSprite(i) != null).ToList();
         index = 0;
+
+        // DELETE THIS:
+        images = new();
+        Debug.LogError("__IMAGES SET TO NULL HERE");
+        // DELETE THIS:
+
         ShowPhoto();
 
         bool alreadyOpen = gameObject.activeSelf;
@@ -137,7 +142,6 @@ public class InfoCard : MonoBehaviour
             return;
 
         var im = images[index];
-        photo.sprite = BuildingDatabase.LoadSprite(im);
 
         bool multi = images.Count > 1;
         prevButton.gameObject.SetActive(multi);
