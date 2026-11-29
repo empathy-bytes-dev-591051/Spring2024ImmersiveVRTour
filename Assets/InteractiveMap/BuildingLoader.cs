@@ -27,27 +27,11 @@ public class BuildingLoader : MonoBehaviour
     private const int GridSize = 13;
     private const int TileSize = 256;
 
-    private void Start()
-    {
-        if (geoJsonAsset != null)
-        {
-            ParseBuildings(geoJsonAsset.text);
-        }
-        else
-        {
-            Debug.LogError("GeoJson Asset is not assigned in BuildingLoader!");
-        }
-    }
+    private void Start() => ParseBuildings(geoJsonAsset.text);
 
     public void ParseBuildings(string jsonText)
     {
         var collection = JsonConvert.DeserializeObject<GeoJsonCollection>(jsonText);
-
-        if (collection == null || collection.features == null)
-        {
-            Debug.LogError("Failed to deserialize GeoJSON file.");
-            return;
-        }
 
         var centerX = LonToTileX(CenterLon, ZoomLevel);
         var centerY = LatToTileY(CenterLat, ZoomLevel);
@@ -62,12 +46,10 @@ public class BuildingLoader : MonoBehaviour
                 continue;
             if (string.IsNullOrEmpty(feature.properties.building))
                 continue;
+            if (string.IsNullOrWhiteSpace(feature.properties.name))
+                continue;
             if (feature.geometry.type != "Polygon" && feature.geometry.type != "MultiPolygon")
                 continue;
-
-            string name = !string.IsNullOrEmpty(feature.properties.name)
-                ? feature.properties.name
-                : "Unnamed Building";
 
             JToken coords = feature.geometry.coordinates;
             if (coords == null)
@@ -99,7 +81,7 @@ public class BuildingLoader : MonoBehaviour
                 var globalPixels = LatLonToGlobalPixels(lat, lon, ZoomLevel);
 
                 float localX = (float)(globalPixels.x - (originTileX * TileSize));
-                float localY = -(float)(globalPixels.y - (originTileY * TileSize)); // Match inverted Y space
+                float localY = -(float)(globalPixels.y - (originTileY * TileSize));
 
                 localPoints.Add(new Vector2(localX, localY));
             }
@@ -111,8 +93,6 @@ public class BuildingLoader : MonoBehaviour
                 spawnedCount++;
             }
         }
-
-        Debug.Log($"Successfully parsed and spawned {spawnedCount} building outlines!");
     }
 
     private Vector2 LatLonToGlobalPixels(double lat, double lon, int zoom)

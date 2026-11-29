@@ -1,8 +1,9 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public class MapPanner : MonoBehaviour
+public class MapPanner : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     [SerializeField]
     private RectTransform content;
@@ -19,7 +20,14 @@ public class MapPanner : MonoBehaviour
     [SerializeField]
     private float speed = 600;
 
+    [Header("Drag")]
+    [SerializeField]
+    private float dragDeceleration = 0.08f;
+
     [Header("Zoom")]
+    [SerializeField]
+    private float initialZoom = 0.6f;
+
     [SerializeField]
     private float maxZoom = 2f;
 
@@ -37,9 +45,17 @@ public class MapPanner : MonoBehaviour
     private Camera cam;
 
     private Coroutine flight;
+    private bool isDragging;
+    private Vector2 lastDragLocal;
+    private Vector2 velocity;
+    private float lastDragTime;
+
+    public void Center() =>
+        CenterOn(new Vector2(content.rect.width * 0.5f, -content.rect.height * 0.5f));
 
     public void CenterOn(Vector2 contentPoint, Action onDone = null)
     {
+        velocity = Vector2.zero;
         if (flight != null)
             StopCoroutine(flight);
         flight = StartCoroutine(Fly(contentPoint, onDone));
@@ -74,23 +90,35 @@ public class MapPanner : MonoBehaviour
         var canvas = viewport.GetComponentInParent<Canvas>().rootCanvas;
         cam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
 
-        content.anchoredPosition = new Vector2(-content.rect.width / 2, content.rect.height / 2);
+        float z = Mathf.Clamp(initialZoom, MinZoom, maxZoom);
+        content.localScale = Vector3.one * z;
+        content.anchoredPosition = ClampPosition(
+            new Vector2(
+                viewport.rect.width - content.rect.width * z,
+                content.rect.height * z - viewport.rect.height
+            ) * 0.5f
+        );
+        ZoomChanged?.Invoke(z);
     }
 
     private void Update()
     {
-#if UNITY_EDITOR
-        DebugKeys();
-#endif
-
         if (zoomFactor != 0)
             ZoomAt(ViewportCenterOnScreen(), Zoom * Mathf.Pow(zoomFactor, Time.deltaTime));
 
-        if (direction == Vector2.zero)
-            return;
-
-        var pos = content.anchoredPosition + speed * Time.deltaTime * direction;
-        content.anchoredPosition = ClampPosition(pos);
+        if (direction != Vector2.zero)
+        {
+            var pos = content.anchoredPosition + speed * Time.deltaTime * direction;
+            content.anchoredPosition = ClampPosition(pos);
+        }
+        else if (!isDragging && velocity.sqrMagnitude > 1f)
+        {
+            float dt = Time.unscaledDeltaTime;
+            velocity *= Mathf.Pow(dragDeceleration, dt);
+            content.anchoredPosition = ClampPosition(content.anchoredPosition + velocity * dt);
+            if (velocity.sqrMagnitude < 1f)
+                velocity = Vector2.zero;
+        }
     }
 
     private Vector2 ClampPosition(Vector2 pos)
@@ -135,6 +163,7 @@ public class MapPanner : MonoBehaviour
 
     public void Begin(Vector2 direction)
     {
+        velocity = Vector2.zero;
         this.direction = direction;
         infoCard.Hide();
     }
@@ -149,26 +178,68 @@ public class MapPanner : MonoBehaviour
 
     public void EndZoom() => zoomFactor = 1;
 
-#if UNITY_EDITOR
-    private void DebugKeys()
+    public void OnBeginDrag(PointerEventData e)
     {
-        direction = Vector2.zero;
-        if (Input.GetKey(KeyCode.UpArrow))
-            direction += Vector2.down;
-        if (Input.GetKey(KeyCode.DownArrow))
-            direction += Vector2.up;
-        if (Input.GetKey(KeyCode.LeftArrow))
-            direction += Vector2.right;
-        if (Input.GetKey(KeyCode.RightArrow))
-            direction += Vector2.left;
-
-        zoomFactor = 0;
-        if (Input.GetKey(KeyCode.Equals))
-            zoomFactor = 1.4f;
-        if (Input.GetKey(KeyCode.Minus))
-            zoomFactor = 0.6f;
-
-        direction = direction.normalized;
+        if (flight != null)
+        {
+            StopCoroutine(flight);
+            flight = null;
+        }
+        infoCard.Hide();
+        velocity = Vector2.zero;
+        lastDragTime = Time.unscaledTime;
+        isDragging = TryGetDragLocalPoint(e, out lastDragLocal);
     }
-#endif
+
+    public void OnDrag(PointerEventData e)
+    {
+        if (!TryGetDragLocalPoint(e, out var cur))
+            return;
+
+        if (!isDragging)
+        {
+            lastDragLocal = cur;
+            lastDragTime = Time.unscaledTime;
+            isDragging = true;
+            return;
+        }
+
+        Vector2 delta = cur - lastDragLocal;
+        content.anchoredPosition = ClampPosition(content.anchoredPosition + delta);
+
+        float dt = Time.unscaledDeltaTime;
+        if (dt > 0.0001f)
+            velocity = Vector2.Lerp(velocity, delta / dt, Mathf.Min(1f, dt * 20f));
+
+        lastDragLocal = cur;
+        lastDragTime = Time.unscaledTime;
+    }
+
+    public void OnEndDrag(PointerEventData e)
+    {
+        isDragging = false;
+        if (Time.unscaledTime - lastDragTime > 0.08f)
+            velocity = Vector2.zero;
+    }
+
+    private bool TryGetDragLocalPoint(PointerEventData e, out Vector2 local)
+    {
+        var parent = (RectTransform)content.parent;
+        if (
+            e.pointerCurrentRaycast.isValid
+            && e.pointerCurrentRaycast.worldPosition != Vector3.zero
+        )
+        {
+            Vector3 p = parent.InverseTransformPoint(e.pointerCurrentRaycast.worldPosition);
+            local = new Vector2(p.x, p.y);
+            return true;
+        }
+
+        return RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            parent,
+            e.position,
+            e.pressEventCamera != null ? e.pressEventCamera : cam,
+            out local
+        );
+    }
 }

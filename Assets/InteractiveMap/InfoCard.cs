@@ -6,6 +6,17 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+[Serializable]
+public class ImageInfo
+{
+    public string file;
+    public string license;
+    public string licenseUrl;
+    public string credit;
+    public string filePage;
+    public bool attributionRequired;
+}
+
 public class CardData
 {
     public string Title;
@@ -64,17 +75,13 @@ public class InfoCard : MonoBehaviour
     [SerializeField]
     private float openTime = 0.22f;
 
+    [SerializeField]
+    private bool docked;
+
+    [SerializeField]
     private CanvasGroup group;
     private Coroutine anim;
     private Vector3 restPos;
-
-    private void Awake()
-    {
-        prevButton.onClick.AddListener(() => Step(-1));
-        nextButton.onClick.AddListener(() => Step(1));
-        closeButton.onClick.AddListener(Hide);
-        group = GetComponent<CanvasGroup>();
-    }
 
     public void Show(Vector2 screenPoint, CardData d)
     {
@@ -88,21 +95,16 @@ public class InfoCard : MonoBehaviour
 
         index = 0;
 
-        // DELETE THIS:
-        images = new();
-        Debug.LogError("__IMAGES SET TO NULL HERE");
-        // DELETE THIS:
-
-        ShowPhoto();
-
-        bool alreadyOpen = gameObject.activeSelf;
+        bool alreadyOpen = gameObject.activeInHierarchy;
         if (anim != null)
             StopCoroutine(anim);
         gameObject.SetActive(true);
-        PlaceAt(screenPoint);
+
+        if (!docked)
+            PlaceAt(screenPoint);
         restPos = transform.localPosition;
 
-        if (alreadyOpen) // clicking another building while open: just swap content, no replay
+        if (alreadyOpen || !gameObject.activeInHierarchy)
         {
             group.alpha = 1;
             transform.localScale = Vector3.one;
@@ -113,10 +115,12 @@ public class InfoCard : MonoBehaviour
 
     public void Hide()
     {
-        if (!gameObject.activeSelf)
+        if (!gameObject.activeInHierarchy)
             return;
+
         if (anim != null)
             StopCoroutine(anim);
+
         anim = StartCoroutine(Animate(false));
     }
 
@@ -125,38 +129,6 @@ public class InfoCard : MonoBehaviour
         t.gameObject.SetActive(!string.IsNullOrWhiteSpace(s));
         t.text = s;
     }
-
-    private void Step(int dir)
-    {
-        index = (index + dir + images.Count) % images.Count;
-        ShowPhoto();
-        LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)transform);
-    }
-
-    private void ShowPhoto()
-    {
-        bool has = images.Count > 0;
-        photoRoot.SetActive(has);
-        creditText.gameObject.SetActive(has);
-        if (!has)
-            return;
-
-        var im = images[index];
-
-        bool multi = images.Count > 1;
-        prevButton.gameObject.SetActive(multi);
-        nextButton.gameObject.SetActive(multi);
-        counterText.gameObject.SetActive(multi);
-        counterText.text = $"{index + 1}/{images.Count}";
-
-        var who = string.IsNullOrEmpty(im.credit) ? "Unknown author" : Truncate(im.credit, 40);
-        var lic = string.IsNullOrEmpty(im.licenseUrl)
-            ? im.license
-            : $"<link=\"{im.licenseUrl}\"><u>{im.license}</u></link>";
-        creditText.text = $"Photo: <link=\"{im.filePage}\"><u>{who}</u></link>, {lic}";
-    }
-
-    private static string Truncate(string s, int max) => s.Length <= max ? s : s[..(max - 1)] + "…";
 
     private void PlaceAt(Vector2 screenPoint)
     {
@@ -178,9 +150,9 @@ public class InfoCard : MonoBehaviour
         var pos = p + offset;
 
         if (pos.x + size.x > area.xMax)
-            pos.x = p.x - offset.x - size.x; // flip left
+            pos.x = p.x - offset.x - size.x;
         if (pos.y + size.y > area.yMax)
-            pos.y = p.y - offset.y - size.y; // flip down
+            pos.y = p.y - offset.y - size.y;
         pos.x = Mathf.Max(pos.x, area.xMin);
         pos.y = Mathf.Max(pos.y, area.yMin);
 

@@ -21,7 +21,6 @@ public class Location
     private Color hoverColor = Color.cyan;
 
     private Vector2[] points = new Vector2[0];
-    private string buildingName;
 
     private BuildingLoader.Properties props;
     private InfoCard infoCard;
@@ -38,7 +37,6 @@ public class Location
     {
         this.props = props;
         infoCard = card;
-        buildingName = props.name;
         this.panner = panner;
 
         var list = new List<Vector2>(mapPoints.Length);
@@ -159,27 +157,22 @@ public class Location
         rectTransform.anchoredPosition
         + new Vector2(rectTransform.rect.width / 2, -rectTransform.rect.height / 2);
 
-    public void OnPointerClick(PointerEventData e) =>
+    public void OnPointerClick(PointerEventData e)
+    {
+        if (e.dragging)
+            return;
         panner.CenterOn(Center, () => infoCard.Show(panner.ViewportCenterOnScreen(), BuildCard()));
+    }
 
     private CardData BuildCard()
     {
         var d = new CardData
         {
             Title = string.IsNullOrEmpty(props.name) ? "Unnamed building" : props.name,
+            Subtitle = props.gtType,
         };
-        bool has = BuildingDatabase.TryGet(props.id, out var info);
-        has = false;
-
-        d.Subtitle = has && !string.IsNullOrEmpty(info.tagline) ? info.tagline : props.gtType;
-        if (has)
-        {
-            d.Description =
-                info.description
-                + $"\n<size=75%><color=#999999>Excerpt from <link=\"{info.wikiUrl}\"><u>Wikipedia</u></link>, "
-                + "<link=\"https://creativecommons.org/licenses/by-sa/4.0/\"><u>CC BY-SA 4.0</u></link></color></size>";
-            d.Images = info.images;
-        }
+        if (BuildingDatabase.TryGetDescription(props.name, props.id, out var customDesc))
+            d.Description = customDesc;
 
         var address = $"{props.houseNumber} {props.street}".Trim();
         if (address.Length > 0)

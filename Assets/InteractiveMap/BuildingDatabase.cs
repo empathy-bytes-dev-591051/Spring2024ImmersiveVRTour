@@ -3,45 +3,43 @@ using System.Collections.Generic;
 using Newtonsoft.Json;
 using UnityEngine;
 
-[Serializable]
-public class ImageInfo
-{
-    public string file;
-    public string license;
-    public string licenseUrl;
-    public string credit;
-    public string filePage;
-    public bool attributionRequired;
-}
-
-[Serializable]
-public class BuildingInfo
-{
-    public string name;
-    public string description;
-    public string tagline;
-    public string wikiUrl;
-    public List<ImageInfo> images = new();
-}
-
 public class BuildingDatabase : MonoBehaviour
 {
     [SerializeField]
-    private TextAsset buildingsInfo;
+    private TextAsset customDescriptions;
 
     private static BuildingDatabase instance;
 
     private void Awake() => instance = this;
 
-    private static Dictionary<string, BuildingInfo> map;
+    private static Dictionary<string, string> descriptions;
 
-    public static bool TryGet(string osmId, out BuildingInfo info)
+    public static bool TryGetDescription(string buildingName, string osmId, out string description)
     {
-        map ??= JsonConvert.DeserializeObject<Dictionary<string, BuildingInfo>>(
-            instance.buildingsInfo.text
-        );
+        if (descriptions == null)
+        {
+            var raw =
+                instance != null
+                && instance.customDescriptions != null
+                && !string.IsNullOrWhiteSpace(instance.customDescriptions.text)
+                    ? JsonConvert.DeserializeObject<Dictionary<string, string>>(
+                        instance.customDescriptions.text
+                    )
+                    : null;
 
-        info = null;
-        return !string.IsNullOrEmpty(osmId) && map.TryGetValue(osmId, out info);
+            descriptions = raw != null ? new(raw) : new();
+        }
+
+        if (
+            !string.IsNullOrEmpty(buildingName)
+            && descriptions.TryGetValue(buildingName, out description)
+        )
+            return true;
+
+        if (!string.IsNullOrEmpty(osmId) && descriptions.TryGetValue(osmId, out description))
+            return true;
+
+        description = null;
+        return false;
     }
 }

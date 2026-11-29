@@ -9,7 +9,17 @@ public class ZoomButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     [SerializeField]
     private float zoomFactor;
 
-    public void OnPointerDown(PointerEventData eventData) => panner.BeginZoom(zoomFactor);
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        if (zoomFactor == 0)
+            panner.Center();
+        else
+            panner.BeginZoom(zoomFactor);
+    }
 
-    public void OnPointerUp(PointerEventData eventData) => panner.EndZoom();
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        if (zoomFactor != 0)
+            panner.EndZoom();
+    }
 }
