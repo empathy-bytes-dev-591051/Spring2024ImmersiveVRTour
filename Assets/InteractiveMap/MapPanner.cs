@@ -154,7 +154,6 @@ public class MapPanner : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
             content.anchoredPosition + (after - before) * target
         );
 
-        infoCard.Hide();
         ZoomChanged?.Invoke(target);
     }
 
