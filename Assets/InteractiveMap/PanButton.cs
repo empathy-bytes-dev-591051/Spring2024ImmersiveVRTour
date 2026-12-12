@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class PanButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
+public class PanButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IDragHandler
 {
     [SerializeField]
     private MapPanner panner;
@@ -12,4 +12,6 @@ public class PanButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     public void OnPointerDown(PointerEventData eventData) => panner.Begin(direction);
 
     public void OnPointerUp(PointerEventData eventData) => panner.End();
+
+    public void OnDrag(PointerEventData eventData) { }
 }

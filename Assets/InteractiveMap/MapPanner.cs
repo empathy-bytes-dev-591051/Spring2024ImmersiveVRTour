@@ -45,6 +45,7 @@ public class MapPanner : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
     private Camera cam;
 
     private Coroutine flight;
+    private bool dragAllowed;
     private bool isDragging;
     private Vector2 lastDragLocal;
     private Vector2 velocity;
@@ -179,6 +180,11 @@ public class MapPanner : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
 
     public void OnBeginDrag(PointerEventData e)
     {
+        var hit = e.pointerPressRaycast.gameObject;
+        dragAllowed = hit != null && hit.transform.IsChildOf(viewport);
+        if (!dragAllowed)
+            return;
+
         if (flight != null)
         {
             StopCoroutine(flight);
@@ -192,7 +198,7 @@ public class MapPanner : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
 
     public void OnDrag(PointerEventData e)
     {
-        if (!TryGetDragLocalPoint(e, out var cur))
+        if (!dragAllowed || !TryGetDragLocalPoint(e, out var cur))
             return;
 
         if (!isDragging)
@@ -216,6 +222,10 @@ public class MapPanner : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
 
     public void OnEndDrag(PointerEventData e)
     {
+        if (!dragAllowed)
+            return;
+
+        dragAllowed = false;
         isDragging = false;
         if (Time.unscaledTime - lastDragTime > 0.08f)
             velocity = Vector2.zero;

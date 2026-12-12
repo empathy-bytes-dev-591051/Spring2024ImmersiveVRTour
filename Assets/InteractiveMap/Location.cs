@@ -28,6 +28,9 @@ public class Location
     [SerializeField]
     private MapPanner panner;
 
+    private static Location selected;
+    private bool hovered;
+
     public void Initialize(
         BuildingLoader.Properties props,
         Vector2[] mapPoints,
@@ -148,10 +151,47 @@ public class Location
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        color = hoverColor;
+        hovered = true;
+        UpdateColor();
     }
 
-    public void OnPointerExit(PointerEventData eventData) => color = normalColor;
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        hovered = false;
+        UpdateColor();
+    }
+
+    private void UpdateColor() => color = (hovered || selected == this) ? hoverColor : normalColor;
+
+    private void Select()
+    {
+        if (selected != null && selected != this)
+            selected.OnCardHidden();
+        selected = this;
+        infoCard.Hidden -= OnCardHidden;
+        infoCard.Hidden += OnCardHidden;
+        UpdateColor();
+    }
+
+    private void OnCardHidden()
+    {
+        if (infoCard != null)
+            infoCard.Hidden -= OnCardHidden;
+        if (selected == this)
+        {
+            selected = null;
+            UpdateColor();
+        }
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        if (infoCard != null)
+            infoCard.Hidden -= OnCardHidden;
+        if (selected == this)
+            selected = null;
+    }
 
     public Vector2 Center =>
         rectTransform.anchoredPosition
@@ -162,6 +202,7 @@ public class Location
         if (e.dragging)
             return;
         panner.CenterOn(Center, () => infoCard.Show(panner.ViewportCenterOnScreen(), BuildCard()));
+        Select();
     }
 
     private CardData BuildCard()

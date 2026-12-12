@@ -83,6 +83,8 @@ public class InfoCard : MonoBehaviour
     private Coroutine anim;
     private Vector3 restPos;
 
+    public event Action Hidden;
+
     public void Show(Vector2 screenPoint, CardData d)
     {
         titleText.text = d.Title;
@@ -117,6 +119,8 @@ public class InfoCard : MonoBehaviour
     {
         if (!gameObject.activeInHierarchy)
             return;
+
+        Hidden?.Invoke();
 
         if (anim != null)
             StopCoroutine(anim);

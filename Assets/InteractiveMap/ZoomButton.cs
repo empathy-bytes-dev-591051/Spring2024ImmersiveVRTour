@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class ZoomButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
+public class ZoomButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IDragHandler
 {
     [SerializeField]
     private MapPanner panner;
@@ -22,4 +22,6 @@ public class ZoomButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         if (zoomFactor != 0)
             panner.EndZoom();
     }
+
+    public void OnDrag(PointerEventData eventData) { }
 }
